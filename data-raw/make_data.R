@@ -1,5 +1,3 @@
-# Turns the fake CSV files into the package's example datasets.
-# Run once from the package folder; it writes data/*.rda
 pk_doses <- read.csv("data-raw/doses.csv")
 pk_levels <- read.csv("data-raw/levels.csv")
 pk_covariates <- read.csv("data-raw/covariates.csv")
