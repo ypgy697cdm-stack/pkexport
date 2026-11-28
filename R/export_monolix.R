@@ -1,4 +1,3 @@
-@@ -1,33 +1,5 @@
 #' Convert the standard PK table to a Monolix data file
 #'
 #' Takes the standard table made by standardize_pk_data() and turns it into
@@ -32,7 +31,10 @@ to_monolix <- function(data, file = NULL) {
   stopifnot(is.data.frame(data))
   needed <- c("ID", "TIME", "EVENT", "AMT", "DUR", "CONC")
   missing_cols <- needed[!(needed %in% names(data))]
-@@ -38,24 +10,20 @@ to_monolix <- function(data, file = NULL) {
+  if (length(missing_cols) > 0) {
+    stop("data is missing these columns: ", paste(missing_cols, collapse = ", "))
+  }
+  if (!all(data$EVENT %in% c("dose", "level"))) {
     stop("EVENT must be \"dose\" or \"level\" in every row")
   }
 
@@ -57,3 +59,6 @@ to_monolix <- function(data, file = NULL) {
   if (!is.null(file)) {
     write_csv(out, file, na = ".")
   }
+
+  out
+}
