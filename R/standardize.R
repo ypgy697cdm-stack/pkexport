@@ -1,4 +1,3 @@
-@@ -1,71 +1,38 @@
 #' Combine raw PK tables into one standard table
 #'
 #' Takes the raw dose, drug level, and covariate tables and returns one
@@ -38,7 +37,6 @@ standardize_pk_data <- function(doses, levels, covariates) {
   levels2 <- levels2[, keep]
 
   # Step 3: stack into one table
-  
   all_rows <- rbind(doses2, levels2)
 
   # Step 4: sort by patient, then by time
@@ -59,7 +57,6 @@ standardize_pk_data <- function(doses, levels, covariates) {
     }
     if (all_rows$EVENT[i] == "dose") {
       last_dose <- all_rows$TIME[i]   # remember this dose's time
-      last_dose <- all_rows$TIME[i] 
     } else {
       all_rows$TAD[i] <- all_rows$TIME[i] - last_dose
     }
@@ -72,3 +69,4 @@ standardize_pk_data <- function(doses, levels, covariates) {
   all_rows <- dplyr::select(all_rows, ID, TIME, EVENT, AMT, DUR, CONC, TAD,
                             AGE, SEX, WT_KG, SCR_MGDL)
   as.data.frame(all_rows)
+}
